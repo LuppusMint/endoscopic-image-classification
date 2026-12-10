@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Environments & tool caches
+.env
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.scratch/
+
+# Private clinical imagery, weights & local predictions (strictly excluded from VCS)
+dataset/
+checkpoints/
+outputs_local/
+*.pth
+*.pt
+*.safetensors
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.dcm
+TestPredictions*.csv
+TestAnnotations*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

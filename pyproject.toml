@@ -1,0 +1,42 @@
+[project]
+name = "endoscopic-image-classification"
+version = "1.0.0"
+description = "Audited clinical endoscopy classification framework featuring perceptual-hash group validation, FOV shortcut mitigation, multi-backbone frozen probes, multimodal fusion, temperature scaling, split conformal prediction, Bayes risk triage, and aggregate Grad-CAM attribution."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.0,<3.0",
+  "scipy>=1.14,<2.0",
+  "pandas>=2.2,<3.0",
+  "scikit-learn>=1.5,<2.0",
+  "scikit-image>=0.24,<1.0",
+  "lightgbm>=4.5,<5.0",
+  "opencv-python-headless>=4.10,<5.0",
+  "pillow>=10.4,<13.0",
+  "matplotlib>=3.9,<4.0",
+  "torch>=2.2,<3.0",
+  "torchvision>=0.17,<1.0",
+  "timm>=1.0,<2.0",
+  "joblib>=1.4,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<10.0",
+  "ruff>=0.8,<1.0",
+  "jupyter>=1.0,<2.0",
+  "nbconvert>=7.16,<8.0",
+  "ipykernel>=6.29,<8.0",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
