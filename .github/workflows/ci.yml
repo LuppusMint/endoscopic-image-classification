@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Create environment and install CPU CI dependencies
+        run: |
+          uv venv --python 3.12 --clear .venv
+          uv pip install --python .venv/bin/python -r requirements-ci.txt
+
+      - name: Run Ruff static checks
+        run: .venv/bin/ruff check src scripts tests
+
+      - name: Run pytest suite
+        run: .venv/bin/pytest -q
+
+      - name: Validate strict JSON metrics
+        run: |
+          .venv/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          for p in sorted(Path("reports/metrics").glob("*.json")):
+              json.loads(p.read_text(encoding="utf-8"), parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+              print(f"Verified strict JSON: {p}")
+          PY
