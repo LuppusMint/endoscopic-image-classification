@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "n_train": 2804,
+    "n_valid": 601,
+    "n_valid_clean_deduplicated": 505,
+    "n_valid_near_dup_with_train": 96,
+    "n_test": 601,
+    "n_total": 4006
+  },
+  "class_distribution": {
+    "train": {
+      "Gerd": 691,
+      "Gerd Normal": 752,
+      "Polyp": 559,
+      "Polyp Normal": 802
+    },
+    "valid": {
+      "Gerd": 133,
+      "Gerd Normal": 180,
+      "Polyp": 118,
+      "Polyp Normal": 170
+    }
+  },
+  "resolution_shortcut_test": {
+    "train_chi2": 385.72072413849827,
+    "train_dof": 9,
+    "train_p_value": 1.5220436479663431e-77,
+    "train_cramers_v": 0.21413460402802037,
+    "valid_chi2": 93.46128235810357,
+    "valid_p_value": 3.281991358348463e-16,
+    "valid_cramers_v": 0.22767639405387474,
+    "polyp_normal_549x510_train_pct": 100.0,
+    "polyp_normal_549x510_valid_pct": 100.0
+  },
+  "duplicate_audit": {
+    "unique_sha256_count": 4004,
+    "exact_sha256_dup_groups": 2,
+    "exact_sha256_cross_train_valid": 0,
+    "exact_sha256_cross_train_test": 2,
+    "dhash_threshold_hamming": 4,
+    "near_dup_groups_within_train": 74,
+    "near_dup_groups_cross_train_valid": 49,
+    "near_dup_groups_cross_train_test": 32,
+    "legacy_skf_exact_dup_cross_fold_groups": 13,
+    "legacy_skf_near_dup_cross_fold_groups": 62,
+    "clean_sgkf_near_dup_cross_fold_groups": 0
+  }
+}

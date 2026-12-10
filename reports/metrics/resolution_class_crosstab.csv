@@ -1,0 +1,17 @@
+Class,Resolution,Train_Count,Valid_Count
+Gerd,549x510,471,92
+Gerd,557x523,143,30
+Gerd,576x498,75,10
+Gerd,720x576,2,1
+Gerd Normal,549x510,475,118
+Gerd Normal,557x523,177,43
+Gerd Normal,576x498,100,19
+Gerd Normal,720x576,0,0
+Polyp,549x510,363,73
+Polyp,557x523,110,22
+Polyp,576x498,86,23
+Polyp,720x576,0,0
+Polyp Normal,549x510,802,170
+Polyp Normal,557x523,0,0
+Polyp Normal,576x498,0,0
+Polyp Normal,720x576,0,0
